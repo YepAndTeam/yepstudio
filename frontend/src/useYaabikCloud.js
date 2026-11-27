@@ -26,7 +26,7 @@ export function useYaabikCloud({storageKey,legacy,onState}){
   document.addEventListener('visibilitychange',resume);window.addEventListener('online',online);void connect();
   return()=>{alive=false;clearInterval(retry);clearTimeout(debounce);document.removeEventListener('visibilitychange',resume);window.removeEventListener('online',online);control.current=null;};
  },[storageKey]);
- return {...status,data,send:(kind,value)=>control.current?.send(kind,value),retry:()=>control.current?.retry()};
+ return {...status,data,send:(kind,value)=>control.current?.send(kind,value),retry:()=>control.current?.retry(),refresh:()=>control.current?.refresh()};
 }
 
 // Settings can save while the room is unmounted. Pending changes survive connection failures.

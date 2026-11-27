@@ -26,6 +26,8 @@ const Mafia=lazy(()=>import('./Party').then(m=>({default:props=><m.default {...p
 const Bunker=lazy(()=>import('./Party').then(m=>({default:props=><m.default {...props} kind="bunker"/>})));
 const Garden=lazy(()=>import('./Garden'));
 const GARDEN={id:'garden',title:'Сад Яабика',View:Garden};
+const Fishing=lazy(()=>import('./Fishing'));
+const FISHING={id:'fishing',title:'Рыбалка',View:Fishing};
 // Казуальные: играешь один, борешься за рекорд
 const CASUAL = [
   { id: "drive", title: "После полуночи", hint: "Обгоняй поток и собирай монетки", View: Drive },
@@ -49,7 +51,7 @@ const SECRET = [
   { id: "doom", title: "Doom", hint: "Ты нашёл секрет", View: Doom },
 ];
 
-const ALL = [GARDEN,...CASUAL, ...VERSUS, ...SECRET];
+const ALL = [GARDEN,FISHING,...CASUAL, ...VERSUS, ...SECRET];
 
 const SECRET_KEY = "secret_unlocked";
 const SECRET_CODE = "10719";
@@ -151,6 +153,7 @@ export default function Game({ initial,onGardenBack,onImmersiveChange }) {
             void loadMe();
           }}
           arg={arg}
+          {...(current.id==='fishing'?{userId:me?.id,backLabel:'Игры'}:{})}
         /></Suspense>
         {theme === "nyan" && <NyanRunner />}
       </>
@@ -258,7 +261,10 @@ export default function Game({ initial,onGardenBack,onImmersiveChange }) {
 
       {section === "casual" && (
         <>
-          <button className="card profile-menu-row disc-play-trigger" onClick={()=>setDiscMode(true)}><span><b>Игры с дисками</b><small>Отдельный режим с эффектами из инвентаря</small></span><span>›</span></button><button className="card profile-menu-row garden-entry" onClick={()=>{setArg(null);setGame('garden');}}><span><b>Сад Яабика</b><small>Маленькая теплица · сажай и собирай урожай</small></span><span>↗</span></button><div className="ggrid">{CASUAL.map((g) => tile(g, true))}</div>
+          <button className="card profile-menu-row disc-play-trigger" onClick={()=>setDiscMode(true)}><span><b>Игры с дисками</b><small>Отдельный режим с эффектами из инвентаря</small></span><span>›</span></button><button className="card profile-menu-row garden-entry" onClick={()=>{setArg(null);setGame('garden');}}><span><b>Сад Яабика</b><small>Маленькая теплица · сажай и собирай урожай</small></span><span>↗</span></button><button type="button" className="card profile-menu-row garden-entry" onClick={()=>{setArg(null);setGame('fishing');}}>
+            <span><b>{FISHING.title}</b><small>{'Пруд Яабика · лови рыбу и улучшай удочку'}</small></span>
+            <span aria-hidden="true">›</span>
+          </button><div className="ggrid">{CASUAL.map((g) => tile(g, true))}</div>
 
           {topsError&&<div className="card small" role="status">Часть рекордов не загрузилась. <button className="back" onClick={loadTops}>Повторить</button></div>}
       <div className="filters">

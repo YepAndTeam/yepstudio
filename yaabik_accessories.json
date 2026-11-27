@@ -1,0 +1,11 @@
+[
+  {"id":"signal","slot":"antenna","name":"Сигнал 01","description":"Янтарный колпачок с маленьким индикатором связи.","reaction":"Приём-приём. Теперь меня видно издалека!","color":"#d6a76c","accent":"#fff0bc","dark":"#72543a","starter":true},
+  {"id":"sprout","slot":"antenna","name":"Росток","description":"Две пиксельные веточки для хозяина маленького сада.","reaction":"Я теперь почти растение. Только меня поливать не надо.","color":"#81b78b","accent":"#c9e3a2","dark":"#3e6855","starter":false},
+  {"id":"orbit","slot":"antenna","name":"Орбита","description":"Миниатюрная тарелка, которая ловит самые далёкие сигналы.","reaction":"Если позвонят с Луны, я передам тебе трубку.","color":"#a7a0cf","accent":"#e3d5ff","dark":"#575b83","starter":false},
+  {"id":"studio_patch","slot":"patch","name":"YAB / 01","description":"Родная студийная маркировка на нижней панели корпуса.","reaction":"Всё официально. Я работаю у тебя Яабиком.","color":"#adc4b3","accent":"#e2efcd","dark":"#344b43","starter":true},
+  {"id":"tape_patch","slot":"patch","name":"Сторона Б","description":"Нашивка с кассетой для того, кто всегда просит ещё одну песню.","reaction":"Так, а где кнопка «танцевать весь вечер»?","color":"#cba184","accent":"#f5d2a8","dark":"#654b45","starter":false},
+  {"id":"arcade_patch","slot":"patch","name":"Ещё жизнь","description":"Маленькое аркадное сердце. Просто талисман на удачу.","reaction":"Сохранил сердечко. Это от тебя, да?","color":"#c58eae","accent":"#f4c1d0","dark":"#634359","starter":false},
+  {"id":"equalizer","slot":"module","name":"Тихая волна","description":"Боковой звуковой модуль с тремя световыми дорожками.","reaction":"Басы на месте. Соседям пока не говори.","color":"#81b6bf","accent":"#c3eef0","dark":"#345a67","starter":false},
+  {"id":"nightlight","slot":"module","name":"Ночной маяк","description":"Тёплый фонарик в защитном корпусе. Для вечерних посиделок.","reaction":"Я посвечу. Ты только не уходи далеко.","color":"#cfbb7e","accent":"#fff0b5","dark":"#6a6345","starter":false},
+  {"id":"postbox","slot":"module","name":"Почтовый блок","description":"Крошечный кармашек для самых важных записок.","reaction":"Письмо принято. Обещаю не читать… почти.","color":"#94acd0","accent":"#d5e4f8","dark":"#495f80","starter":false}
+]

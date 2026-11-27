@@ -23,6 +23,7 @@ import bekovich_models  # registers merchant tables before create_all
 import party_models  # social game rooms, registered before create_all
 import garden_models  # registers greenhouse before create_all
 import yaabik_models  # private companion state, registered before create_all
+from profile_media import make_profile_media_router
 import disc_models  # DVD collection tables
 import social_models  # friends and shared online status
 import widget_models  # registers private-chat widget tables
@@ -250,6 +251,8 @@ app.include_router(make_party_router(get_user,get_db))
 
 
 # ---------- профиль ----------
+app.include_router(make_profile_media_router(get_user, get_db))
+
 class ThemeIn(BaseModel):
     theme: str
 
@@ -258,6 +261,8 @@ class ThemeIn(BaseModel):
 def set_theme(body: ThemeIn, user: User = Depends(get_user), db=Depends(get_db)):
     if body.theme not in THEMES:
         raise HTTPException(422, "Неизвестная тема")
+    if body.theme not in {"light", "dark"}:
+        raise HTTPException(409, "Идёт обновление кассет")
     if body.theme not in owned_themes(db, user.id):
         raise HTTPException(403, "Эта тема ещё не получена")
     user.theme = body.theme

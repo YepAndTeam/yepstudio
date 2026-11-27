@@ -81,7 +81,7 @@
 @keyframes yaabik-yawn{0%,100%{transform:translateY(0) scaleY(.95);transform-origin:58px 78px}50%{transform:translateY(1px) scaleY(1.04);transform-origin:58px 78px}}
 @media(prefers-reduced-motion:reduce){.yaabik-page *,.yaabik-hands *{animation:none!important;transition:none!important}}
 
-.yaabik-take:disabled{opacity:.45;cursor:default}.yaabik-room .yaabik-pet{left:35%;transition:left .7s ease}.yaabik-room.is-docked .yaabik-pet{left:50%}.yaabik-room.is-docking .yaabik-pet{animation:yaabik-go-dock 1.8s linear both}.is-docking .yaabik-core{animation:yaabik-waddle .3s linear 6}.is-docking .yaabik-feet>rect:first-child{animation:yaabik-footstep .3s linear 6}.is-docking .yaabik-feet>rect:last-child{animation:yaabik-footstep .3s .15s linear 6}.is-docking .yaabik-pet{pointer-events:none}
+.yaabik-take:disabled{opacity:.45;cursor:default}.yaabik-room .yaabik-pet{left:35%;transition:left .7s ease}.yaabik-room.is-docked .yaabik-pet{left:50%}.yaabik-room.is-docking .yaabik-pet{animation:yaabik-go-dock 1.8s linear both}.is-docking .yaabik-core{animation:yaabik-waddle .3s linear 6}.is-docking .yaabik-feet>g:first-child{animation:yaabik-footstep .3s linear 6}.is-docking .yaabik-feet>g:last-child{animation:yaabik-footstep .3s .15s linear 6}.is-docking .yaabik-pet{pointer-events:none}
 @keyframes yaabik-go-dock{0%{left:35%;transform:translateX(-50%)}85%{left:50%;transform:translateX(-50%)}100%{left:50%;transform:translateX(-50%) translateY(2px)}}@keyframes yaabik-waddle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}@keyframes yaabik-footstep{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .yaabik-solid-front .yaabik-flat-ears{display:none}.yaabik-solid-ear{position:absolute;top:-28px;width:28px;height:28px;transform:translateZ(12px);transform-style:preserve-3d}.yaabik-solid-ear.ear-mirrored{transform:translateZ(12px) rotateY(180deg)}.yaabik-solid-ear>i,.yaabik-solid-ear>b{position:absolute;display:block;backface-visibility:hidden;background:linear-gradient(135deg,var(--yaabik-shell-light),var(--yaabik-shell));box-sizing:border-box}.yaabik-solid-ear>.ear-front{inset:0;clip-path:polygon(0 0,100% 100%,0 100%);transform:translateZ(10px)}.yaabik-solid-ear>.ear-back{inset:0;clip-path:polygon(100% 0,0 100%,100% 100%);transform:rotateY(180deg) translateZ(10px)}.yaabik-solid-ear>.ear-side{width:20px;height:28px;left:-10px;transform:rotateY(-90deg);background:var(--yaabik-shell-dark)}.yaabik-solid-ear>.ear-bottom{width:28px;height:20px;top:18px;transform:rotateX(-90deg);background:var(--yaabik-shell-dark)}.yaabik-solid-ear>.ear-slope{width:39.6px;height:20px;left:-5.8px;top:4px;transform:rotateZ(45deg) rotateX(90deg);background:var(--yaabik-trim)}.yaabik-solid-ear>b{left:5px;top:9px;width:14px;height:14px;clip-path:polygon(0 0,100% 100%,0 100%);background:#dda6c6;transform:translateZ(10.3px)}
 .yaabik-robot.theme-tetris{--yaabik-shell:#3a68a0;--yaabik-shell-light:#aad9f0;--yaabik-shell-dark:#213e64;--yaabik-trim:#79bdd8;--yaabik-face:#f5db93;--yaabik-detail:#eeab6c}.yaabik-solid.theme-tetris .yaabik-solid-left,.yaabik-solid.theme-tetris .yaabik-solid-right{border-radius:0;background:linear-gradient(90deg,#244468,#7fc5df 8%,#3a68a0 20% 80%,#213e64)}
@@ -89,7 +89,7 @@
 
 /* Position is independent of the reaction pose. The dock now lives by the right wall. */
 .yaabik-room .yaabik-room-floor{height:112px}.yaabik-room .yaabik-room-wall{bottom:112px}.yaabik-room .yaabik-room-plant{bottom:117px}.yaabik-room .yaabik-desk{left:76%;right:auto;width:104px;transform:translateX(-50%);bottom:26px;z-index:2;pointer-events:none}.yaabik-room .yaabik-desk>span{font-size:3px;right:5px;letter-spacing:.3px}.yaabik-room .yaabik-desk>i{width:15px;left:6px}.yaabik-room .yaabik-pet,.yaabik-room.is-docked .yaabik-pet,.yaabik-room.is-docking .yaabik-pet{left:var(--pet-x,50%);bottom:var(--pet-bottom,46px);transform:translateX(-50%);transition:left var(--walk-time,0s) linear,bottom var(--walk-time,0s) linear;z-index:4;animation:none}
-.yaabik-room.is-walking .yaabik-core{animation:yaabik-waddle .3s linear infinite}.yaabik-room.is-walking .yaabik-feet>rect:first-child{animation:yaabik-footstep .3s linear infinite}.yaabik-room.is-walking .yaabik-feet>rect:last-child{animation:yaabik-footstep .3s .15s linear infinite}.yaabik-room.is-walking .yaabik-pet{pointer-events:none}.yaabik-walk-floor{position:absolute;left:0;right:0;bottom:16px;width:100%;height:100px;z-index:3;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;transform:none!important;cursor:crosshair}.yaabik-walk-floor:disabled{pointer-events:none}.yaabik-walk-floor:focus-visible{outline:1px dashed var(--room-ink);outline-offset:-8px}.yaabik-room-tip{margin:8px 3px 0;color:var(--muted);font-size:10px;line-height:1.5}.yaabik-room .yaabik-room-id{pointer-events:none;z-index:5}
+.yaabik-room.is-walking .yaabik-core{animation:yaabik-waddle .3s linear infinite}.yaabik-room.is-walking .yaabik-feet>g:first-child{animation:yaabik-footstep .3s linear infinite}.yaabik-room.is-walking .yaabik-feet>g:last-child{animation:yaabik-footstep .3s .15s linear infinite}.yaabik-room.is-walking .yaabik-pet{pointer-events:none}.yaabik-walk-floor{position:absolute;left:0;right:0;bottom:16px;width:100%;height:100px;z-index:3;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;transform:none!important;cursor:crosshair}.yaabik-walk-floor:disabled{pointer-events:none}.yaabik-walk-floor:focus-visible{outline:1px dashed var(--room-ink);outline-offset:-8px}.yaabik-room-tip{margin:8px 3px 0;color:var(--muted);font-size:10px;line-height:1.5}.yaabik-room .yaabik-room-id{pointer-events:none;z-index:5}
 @media(max-width:360px){.yaabik-room .yaabik-desk{width:86px}}
 @media(prefers-reduced-motion:reduce){.yaabik-room .yaabik-pet{transition:none!important}.yaabik-room.is-walking *{animation:none!important}}
 
@@ -162,3 +162,256 @@ button.yaabik-room-shelf{box-sizing:content-box;display:flex;align-items:end;rig
 
 .yaabik-garden-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:12px 15px!important;min-height:58px;text-align:left;border-radius:14px;box-sizing:border-box;white-space:normal;line-height:1.4}.yaabik-garden-link>span{min-width:0;font-size:14px}.yaabik-garden-link>small{min-width:0;font-size:10px;line-height:1.5;text-align:right;white-space:normal;max-width:145px}.yaabik-footnote{max-width:100%;overflow-wrap:anywhere;line-height:1.7}
 @media(max-width:380px){.yaabik-garden-link{grid-template-columns:minmax(0,1fr);gap:4px}.yaabik-garden-link>small{text-align:left;max-width:none}}
+.yaabik-room .yaabik-motion > .yaabik-robot {
+  transform-origin: 50% 90%;
+}
+
+.yaabik-solid-back::before,
+.yaabik-solid-back::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--yaabik-trim) 44%, var(--yaabik-shell-dark) 45% 57%, var(--yaabik-trim) 58%);
+  box-shadow: 0 0 0 1px var(--yaabik-shell-dark);
+}
+.yaabik-solid-back::before { left: 11px; }
+.yaabik-solid-back::after { right: 11px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .yaabik-room:not(.is-docked):not(.is-docking) .yaabik-motion > .yaabik-robot {
+    transition: transform 280ms cubic-bezier(.2,.75,.3,1) 85ms;
+  }
+  .yaabik-room.has-touch-gaze:not(.is-walking):not(.is-docked):not(.is-docking)
+    .yaabik-motion-idle > .yaabik-robot {
+    transform: skewX(var(--room-body-lean, 0deg));
+  }
+  .yaabik-room.is-walking .yaabik-motion > .yaabik-robot {
+    transform: scaleY(1.025);
+  }
+}
+
+.yaabik-crt-recess {
+  position: absolute;
+  left: 16px;
+  top: 24px;
+  width: 114px;
+  height: 80px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.yaabik-crt-recess > i {
+  position: absolute;
+  display: block;
+  background: linear-gradient(var(--yaabik-shell-dark), var(--yaabik-trim));
+}
+.yaabik-crt-recess > i:nth-child(-n+2) {
+  width: 100%;
+  height: 6px;
+  transform-origin: top;
+  transform: rotateX(90deg);
+}
+.yaabik-crt-recess > i:first-child { top: 0; }
+.yaabik-crt-recess > i:nth-child(2) { top: 100%; }
+.yaabik-crt-recess > i:nth-child(n+3) {
+  width: 6px;
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, var(--yaabik-shell-dark), var(--yaabik-trim));
+}
+.yaabik-crt-recess > i:nth-child(3) { left: 0; }
+.yaabik-crt-recess > i:nth-child(4) { left: 100%; }
+.yaabik-side-grille {
+  position: absolute;
+  inset: 22px 11px auto;
+  padding: 5px;
+  display: grid;
+  gap: 3px;
+  border: 1px solid var(--yaabik-shell-dark);
+  background: var(--yaabik-shell);
+  box-shadow: inset 0 1px 0 var(--yaabik-shell-light);
+}
+.yaabik-side-grille > i {
+  height: 3px;
+  background: var(--yaabik-shell-dark);
+  box-shadow: 0 1px 0 var(--yaabik-trim);
+}
+
+.yaabik-room .yaabik-moving-poster {
+  position: absolute;
+  top: 16px;
+  right: 27px;
+  z-index: 2;
+  width: 43px;
+  height: 57px;
+  padding: 1px;
+  border: 1px solid #d6c8df;
+  border-radius: 2px;
+  background: #22202a;
+  box-shadow: 2px 3px 0 #0005;
+  cursor: pointer;
+  transform: rotate(4deg);
+}
+.yaabik-moving-poster img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+.yaabik-moving-poster:focus-visible { outline: 2px solid var(--room-ink); outline-offset: 3px; }
+.yaabik-moving-box {
+  position: absolute;
+  left: 18px;
+  bottom: 28px;
+  z-index: 2;
+  width: 44px;
+  height: 28px;
+  padding: 9px 4px 2px;
+  border: 1px solid #62432e;
+  background: linear-gradient(90deg, transparent 38%, #dac08b 38% 56%, transparent 56%), #ad8057;
+  box-shadow: inset 0 5px #c69e70, 3px 3px 0 #0004;
+  color: #3b2b22;
+  font: bold 8px monospace;
+  pointer-events: none;
+}
+.yaabik-moving-box span { background: #ead9b4; padding: 1px 2px; }
+/* Room props sit behind Yaabik and leave the walking surface clickable. */
+.yaabik-room-set { display: contents; }
+.yaabik-renovation { position: absolute; inset: 0; pointer-events: none; }
+.yaabik-wall-patch {
+  position: absolute;
+  top: 62px;
+  left: 11px;
+  width: 93px;
+  height: 111px;
+  border: 2px dashed #d7c19688;
+  background: repeating-linear-gradient(154deg, #b39a7429 0 4px, transparent 4px 12px), #cec1a638;
+  clip-path: polygon(0 0, 94% 0, 100% 30%, 94% 54%, 100% 100%, 4% 98%);
+}
+.yaabik-wall-patch::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 5px;
+  width: 70px;
+  height: 8px;
+  background: repeating-linear-gradient(125deg,#b79d59 0 8px,#464138 8px 15px);
+  opacity: .78;
+  transform: rotate(-7deg);
+}
+.yaabik-drop-cloth {
+  position: absolute;
+  bottom: 13px;
+  left: 7px;
+  width: 92px;
+  height: 44px;
+  background: repeating-linear-gradient(165deg,#b1a68c 0 12px,#c5b99b 15px,#928876 18px,#b1a68c 24px);
+  clip-path: polygon(8% 12%,74% 0,91% 19%,100% 85%,77% 94%,56% 82%,35% 100%,0 83%);
+  opacity: .78;
+}
+.yaabik-paint-tin {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  left: 66px;
+  width: 18px;
+  height: 21px;
+  border: 1px solid #53514b;
+  border-radius: 5px 5px 4px 4px;
+  background: linear-gradient(#c3bbac 20%,#7d8a8d 21% 35%,#bbb5aa 36%);
+  box-shadow: 2px 2px #0004;
+}
+.yaabik-paint-tin::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 24px;
+  top: -14px;
+  left: 8px;
+  background: linear-gradient(#bc8965 65%,#57514c 66%);
+  transform: rotate(22deg);
+}
+.yaabik-packed-crate {
+  position: absolute;
+  bottom: 95px;
+  left: 59px;
+  width: 35px;
+  height: 29px;
+  background: linear-gradient(90deg,transparent 43%,#cbb07b 43% 61%,transparent 61%),#937554;
+  border: 1px solid #5f4e3d;
+  box-shadow: inset 0 4px #b29168,2px 3px #0004;
+}
+.yaabik-poster-view {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10px 48px;
+  background: #17151eea;
+}
+.yaabik-poster-view img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.yaabik-room .yaabik-poster-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #a9a0b9;
+  border-radius: 7px;
+  background: #292534;
+  color: #fff;
+  font: 22px system-ui;
+}
+
+.yaabik-room .yaabik-wall-object[data-under-repair="true"] {
+  opacity: 1;
+  cursor: pointer;
+  filter: saturate(.45);
+}
+.yaabik-room .yaabik-wall-object[data-under-repair="true"]::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -4px -3px -5px;
+  background:
+    linear-gradient(157deg, transparent 42%, #b99245 43% 52%, transparent 53%),
+    repeating-linear-gradient(108deg, #a3ada99c 0 5px, #d3d8ca9c 6px 10px);
+  clip-path: polygon(2% 5%, 98% 0, 100% 90%, 76% 100%, 51% 92%, 24% 100%, 0 92%);
+  pointer-events: none;
+}
+.yaabik-repair-ladder {
+  position: absolute;
+  z-index: 2;
+  left: 17%;
+  bottom: 81px;
+  width: 28px;
+  height: 75px;
+  padding: 5px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  border-inline: 4px solid #85613c;
+  box-shadow: -1px 1px #d1a96d, 2px 3px #0005;
+  transform: rotate(-9deg);
+}
+.yaabik-repair-ladder > i {
+  height: 4px;
+  background: #c6a16a;
+  border-bottom: 1px solid #785c3d;
+}
+.yaabik-repair-tape {
+  position: absolute;
+  z-index: 2;
+  left: 7px;
+  bottom: 73px;
+  width: 32%;
+  height: 8px;
+  background: repeating-linear-gradient(126deg,#cdb56b 0 8px,#39352d 8px 15px);
+  box-shadow: 0 2px #0005;
+  transform: rotate(-5deg);
+}

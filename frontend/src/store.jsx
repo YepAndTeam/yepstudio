@@ -3,9 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { api } from "./api";
 import {createReadCache} from "./readCache";
 import { tg } from "./tg";
-import {usePreferences} from "./preferences";
-import {resolveTheme} from "./themeScope";
-import { THEME_IDS } from "./constants";
+import {usePreferences,setPreference} from "./preferences";
 
 const Ctx = createContext(null);
 export const useStore = () => useContext(Ctx);
@@ -28,17 +26,9 @@ export function StoreProvider({ children }) {
     }
   });
 
-  const [selectedTheme, setThemeState] = useState(() => {
-    try {
-      const saved = localStorage.getItem("yab_theme");
-      if (THEME_IDS.includes(saved)) return saved;
-    } catch {}
-    return tg?.colorScheme === "light" ? "light" : "dark";
-  });
-
   const preferences=usePreferences();
   const [themeArea,setThemeArea]=useState('shell');
-  const theme=resolveTheme({selected:selectedTheme,base:preferences.baseTheme,mode:preferences.themeMode,area:themeArea});
+  const theme=preferences.baseTheme;
 
   const run = useCallback(async (fn) => {
     try {
@@ -94,16 +84,6 @@ export function StoreProvider({ children }) {
     try{const palette=theme==='light'?'#E9EAEC':'#0B0B0C';tg?.setHeaderColor?.(palette);tg?.setBackgroundColor?.(palette);}catch{}
   }, [theme]);
 
-  // если на сервере есть тема — берём её
-  useEffect(() => {
-    if (me?.theme && THEME_IDS.includes(me.theme)) {
-      setThemeState(me.theme);
-      try {
-        localStorage.setItem("yab_theme", me.theme);
-      } catch {}
-    }
-  }, [me?.theme]);
-
   const syncEconomy = useCallback((state) => {
     meRevision.current++;reads.current.invalidate('/me');
     setMe(value=>value?{...value,jera:state.balance ?? value.jera,studio_badge:state.studio_badge===undefined?value.studio_badge:state.studio_badge,owned_themes:state.owned_themes ?? value.owned_themes,disc_gift:state.launch_gift ?? value.disc_gift,theme_gifts:state.theme_gifts ?? value.theme_gifts,disc_equipment:state.equipment ?? value.disc_equipment}:value);
@@ -119,13 +99,11 @@ export function StoreProvider({ children }) {
 
   const setTheme = async (id) => {
     meRevision.current++;reads.current.invalidate('/me');
-    if (!me?.owned_themes?.includes(id)) {
-      setError("Эта тема ещё не получена");return false;
-    }
+    if (id !== 'dark' && id !== 'light') return false;
     try {
       await api("/me/theme", "POST", { theme: id });
-      setThemeState(id);setMe(value=>({...value,theme:id}));
-      try { localStorage.setItem("yab_theme",id); } catch {}
+      setPreference('baseTheme',id);
+      setMe(value=>({...value,theme:id}));
       return true;
     } catch(e){setError(e.message);return false;}
   };
@@ -224,7 +202,7 @@ export function StoreProvider({ children }) {
     mod,
     notifs,
     theme,
-    selectedTheme,
+    selectedTheme: theme,
     setThemeArea,
     isMod: !!(me && me.role === "admin" && mod),
     boot,

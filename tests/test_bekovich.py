@@ -9,11 +9,13 @@ from sqlalchemy.orm import sessionmaker
 from database import Base,User,JeraTx,Meta
 import garden_models
 import race_models
+import gacha_models
 from disc_models import DiscInstance,DiscTrade,DiscTradeItem,DiscShelfSlot
 from disc_equipment import create_instance
 from score_service import initialize_score_state
 from bekovich_models import BekovichOffer,BekovichDeal,BekovichItem,StudioBadge
 from bekovich_service import quote,accept,state,item_action,credits,consume_open,consume_ticket,BekovichError
+from fishing_bait import bait_count,use_moon_bait
 
 class BekovichTest(unittest.TestCase):
  def setUp(self):
@@ -24,6 +26,21 @@ class BekovichTest(unittest.TestCase):
   row=create_instance(db,uid,game,rarity,uuid4().hex);db.flush();return row
  def offer(self,db,kind='coins',**payload):
   discs=[self.disc(db),self.disc(db)];q=quote(db,1,[d.id for d in discs]);row=db.get(BekovichOffer,q['id']);row.refused=False;row.chest='reserve';row.reward_json=json.dumps(dict(kind=kind,**payload));db.flush();return q,[d.id for d in discs]
+ def test_legacy_bait_pack_spends_three_casts_and_retries_are_free(self):
+  with self.sessions.begin() as db:
+   quote_data,discs=self.offer(db,'bait')
+   item=accept(db,1,quote_data['id'],discs,uuid4().hex)['entry']
+   request_id=uuid4().hex
+   self.assertEqual(bait_count(db,1),3)
+   self.assertEqual(bait_count(db,2),0)
+   self.assertEqual(use_moon_bait(db,1,request_id),2)
+   self.assertEqual(use_moon_bait(db,1,request_id),2)
+   self.assertEqual(use_moon_bait(db,1,uuid4().hex),1)
+   self.assertEqual(use_moon_bait(db,1,uuid4().hex),0)
+   self.assertEqual(use_moon_bait(db,1,request_id),0)
+   self.assertIsNotNone(db.get(BekovichItem,item['id']).consumed_at)
+   with self.assertRaises(BekovichError):
+    use_moon_bait(db,1,uuid4().hex)
  def test_quote_has_no_reward_and_identical_copies_do_not_reroll(self):
   with self.sessions.begin() as db:
    one=self.disc(db,'common');q=quote(db,1,[one.id]);two=self.disc(db,'common')

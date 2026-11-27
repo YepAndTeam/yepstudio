@@ -7,8 +7,31 @@ if(!import.meta.env.DEV||location.port!=='5190')throw Error('Изолирова�
 const serverFetch=window.fetch.bind(window);
 installStudioPreview('registration','dark');
 const demoFetch=window.fetch.bind(window);
+const previewImages={};
+const fishingBaitCasts=new Set();
 window.fetch=(input,options={})=>{
  const url=new URL(typeof input==='string'?input:input.url,location.href);
+ if(url.pathname==='/api/bekovich/fishing-bait'){
+  if(options.method==='POST'){
+   const id=JSON.parse(options.body).request_id;
+   if(fishingBaitCasts.size>=6&&!fishingBaitCasts.has(id))return Promise.resolve(Response.json({detail:'Лунная наживка закончилась'},{status:409}));
+   fishingBaitCasts.add(id);
+  }
+  return Promise.resolve(Response.json({remaining:6-fishingBaitCasts.size}));
+ }
+ const mediaPath='/api/me/profile-media';
+ if(url.pathname===mediaPath)return Promise.resolve(Response.json({images:previewImages,enabled:true}));
+ if(url.pathname.startsWith(mediaPath+'/')){
+  const kind=url.pathname.slice(mediaPath.length+1);
+  if(kind==='avatar'||kind==='banner'){
+   const previous=previewImages[kind];
+   if(previous)URL.revokeObjectURL(previous);
+   const next=options.method==='POST'?URL.createObjectURL(options.body):null;
+   if(next)previewImages[kind]=next;
+   else delete previewImages[kind];
+   return Promise.resolve(Response.json({url:next}));
+  }
+ }
  const realTestApi=['/api/bekovich','/api/gacha','/api/discs','/api/disc-play','/api/shop','/api/garden','/api/yaabik'].some(prefix=>url.pathname===prefix||url.pathname.startsWith(prefix+'/'))||url.pathname==='/api/community/chat'||url.pathname.startsWith('/api/community/chat/')||url.pathname==='/api/me'||url.pathname==='/api/me/theme';
  return realTestApi?serverFetch(input,options):demoFetch(input,options);
 };

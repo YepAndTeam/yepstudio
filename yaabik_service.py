@@ -5,6 +5,7 @@ from sqlalchemy import select
 from database import User
 from disc_models import DiscShelfSlot
 from yaabik_models import YaabikState
+from yaabik_wardrobe import equipped
 
 COSTS={'pet':.1,'hello':.2,'play':1}
 COUNTERS={'pet':'pets','hello':'greetings','play':'games','song':'songs','stars':'stars','disc':'discs','tap':'taps','grumble':'grumbles','rest':'rests'}
@@ -45,7 +46,7 @@ def snapshot(db,uid,data,now):
     counts=data['habits'].get('disc_plays',{});candidates={owned[x] for x in data['shelf_ids']}
     favorite=max(candidates,key=lambda x:(counts.get(x,0),x),default=None)
     if favorite and not counts.get(favorite):favorite=None
-    result={k:data[k] for k in ('prefs','battery','shelf_ids','habits','last_seen','revision')};result.update({'server_now':timestamp(now),'favorite_disc':favorite});return result
+    result={k:data[k] for k in ('prefs','battery','shelf_ids','habits','last_seen','revision')};result.update({'server_now':timestamp(now),'favorite_disc':favorite,'accessories':equipped(data)});return result
 
 def save(row,data):row.data_json=json.dumps(data,separators=(',',':'),ensure_ascii=False)
 

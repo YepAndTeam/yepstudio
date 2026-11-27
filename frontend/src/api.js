@@ -23,6 +23,7 @@ async function request(path, method = "GET", body) {
   }
   return await r.json();
   } catch (error) {
+    if (controller?.signal.aborted && path.startsWith('/yaabik/wardrobe')) throw new Error('Не удалось подтвердить изменение облика. Обнови примерочную или повтори действие: второй набор за ту же деталь не спишется.');
     if (controller?.signal.aborted) throw new Error(path.startsWith("/garden")?"Теплица временно недоступна. Обнови сад перед повторным действием.":path.startsWith("/yaabik/")?"Память Яабика временно недоступна. Изменения сохранены на устройстве.":path.startsWith("/races")?"Сервер не ответил за 15 секунд. Повторяем загрузку скачек…":"Сервер не ответил за 15 секунд. Повтори загрузку.");
     throw error;
   } finally {
