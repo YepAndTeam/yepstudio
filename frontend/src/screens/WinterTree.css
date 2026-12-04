@@ -1031,3 +1031,26 @@
 .winter-banner-bulb { filter:drop-shadow(0 0 1px var(--winter-bulb)); }
 
 .winter-channel-link { display:block; text-align:center; text-decoration:none; padding:13px 18px; }
+
+/* Keep lettering on one front plane while the wooden body rocks. */
+.winter-room .winter-countdown.winter-wood-sign .winter-sign-copy {
+  position:relative;
+  z-index:1;
+  transform:translateZ(2px);
+  transform-style:flat;
+  backface-visibility:visible;
+  -webkit-backface-visibility:visible;
+}
+.winter-room .winter-countdown.winter-wood-sign .winter-sign-copy :is(span,b,small) {
+  transform:none;
+  backface-visibility:visible;
+  -webkit-backface-visibility:visible;
+}
+.winter-room .winter-countdown.winter-wood-sign .winter-sign-snow {
+  z-index:2;
+  transform:translateZ(3px);
+}
+.winter-room .winter-countdown.winter-wood-sign .winter-sign-cap {
+  z-index:3;
+  transform:translateZ(4px);
+}

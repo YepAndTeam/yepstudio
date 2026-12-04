@@ -23,6 +23,7 @@ function read() {
 }
 
 export default function WinterTree({userId}) {
+  const signRef=useRef(null),hangersRef=useRef(null);
   const dialogueRef=useRef(null);
   const [guideHeight,setGuideHeight]=useState(170);
   useEffect(()=>{
@@ -152,6 +153,15 @@ export default function WinterTree({userId}) {
   const [snowSince,setSnowSince]=useState(Date.now());
   const [snowTaps,setSnowTaps]=useState(0);
   const [signTap,setSignTap]=useState(0);
+  useEffect(()=>{
+    if(!signTap||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    for(const node of [signRef.current,hangersRef.current]){
+      if(!node)continue;
+      node.style.animation='none';
+      void node.offsetWidth;
+      node.style.animation='';
+    }
+  },[signTap]);
   const snowAmount=Math.min(1,(now-snowSince)/180000);
   function clearSign() {
     setSignTap(value=>value+1);
@@ -244,8 +254,8 @@ export default function WinterTree({userId}) {
     {(WINTER_SERVER_PREVIEW||serverError)&&<div className="winter-server-status" role="status">{serverError|| (serverLoading?'Подключаем зимний сервер…':`Тестовая база · аккаунт ${WINTER_TEST_USER==='910001'?'1':'2'}`)}</div>}
     <div className={'winter-room '+(room?'room-on':'')+(room&&(demoGifts||energy>0)?' has-energy':'')+(awakening?' room-awakening':'')+(unlocked?' tree-explained':'')+(personal.explained?' guide-finished':'')+(leaving?' guide-leaving':'')} style={{'--winter-sections':Math.floor(personal.taps/25),'--winter-progress':demoGifts?1:personal.taps/100,'--winter-awake':demoGifts?1:Math.floor(personal.taps/25)/4}}>
       {[0,1].map(index=><div className={'winter-light-rail rail-'+index} key={index}><i style={{height:(demoGifts?100:Math.floor(personal.taps/25)*25)+'%'}}/></div>)}
-      <div key={'chains-'+signTap} className={'winter-sign-hangers'+(signTap?' chains-tapped':'')} aria-hidden="true">{[0,1].map(chain=><i key={chain}>{[0,1,2].map(branch=><svg key={branch} className="winter-chain-pine" style={{top:(5+branch*16)+'px'}} viewBox="0 0 30 20" shapeRendering="crispEdges" aria-hidden="true"><path d="M3 17h4v-4h5V9h6V5h6V2h3v4h-4v4h-6v4h-6v4H3z" fill="#8e7950"/><path d="M4 13V7h3v5h4V4h3v5h4V1h3v4h6v3h-7v3h-6v4H8v3H1v-3z" fill="#2f6845"/><path d="M8 14h5v3h-5zm8-5h5v3h-5zm7-6h6v3h-6zM4 9h2v4H4zm8-7h2v5h-2z" fill="#6d9b61"/></svg>)}</i>)}</div>
-      <button type="button" key={signTap} className={'winter-countdown winter-wood-sign'+(signTap?' sign-tapped':'')} onClick={clearSign}
+      <div ref={hangersRef} className={'winter-sign-hangers'+(signTap?' chains-tapped':'')} aria-hidden="true">{[0,1].map(chain=><i key={chain}>{[0,1,2].map(branch=><svg key={branch} className="winter-chain-pine" style={{top:(5+branch*16)+'px'}} viewBox="0 0 30 20" shapeRendering="crispEdges" aria-hidden="true"><path d="M3 17h4v-4h5V9h6V5h6V2h3v4h-4v4h-6v4h-6v4H3z" fill="#8e7950"/><path d="M4 13V7h3v5h4V4h3v5h4V1h3v4h6v3h-7v3h-6v4H8v3H1v-3z" fill="#2f6845"/><path d="M8 14h5v3h-5zm8-5h5v3h-5zm7-6h6v3h-6zM4 9h2v4H4zm8-7h2v5h-2z" fill="#6d9b61"/></svg>)}</i>)}</div>
+      <button type="button" ref={signRef} className={'winter-countdown winter-wood-sign'+(signTap?' sign-tapped':'')} onClick={clearSign}
         aria-label={'До Нового года '+hours+' часов '+minutes+' минут '+seconds+' секунд. Смахнуть снег: '+snowTaps+' из 3'}
         style={{'--sign-snow':snowAmount,'--snow-crack':snowTaps}}>
         <i className="winter-sign-edge edge-right" aria-hidden="true"/>
