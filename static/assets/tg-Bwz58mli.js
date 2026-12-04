@@ -1,0 +1,1 @@
+var e=window.Telegram?.WebApp,t=()=>{try{e.HapticFeedback.impactOccurred(`light`)}catch{}},n=t=>{try{e.showAlert(t)}catch{alert(t)}},r=(t,n)=>{try{e.showConfirm(t,e=>e&&n())}catch{confirm(t)&&n()}};export{e as i,t as n,n as r,r as t};

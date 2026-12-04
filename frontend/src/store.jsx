@@ -1,4 +1,5 @@
 import {publicBadgeCache} from './publicBadges';
+import {WINTER_EVENT} from './winterEvent';
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api } from "./api";
 import {createReadCache} from "./readCache";
@@ -28,7 +29,7 @@ export function StoreProvider({ children }) {
 
   const preferences=usePreferences();
   const [themeArea,setThemeArea]=useState('shell');
-  const theme=preferences.baseTheme;
+  const theme=WINTER_EVENT?'dark':preferences.baseTheme;
 
   const run = useCallback(async (fn) => {
     try {
@@ -98,6 +99,7 @@ export function StoreProvider({ children }) {
   },[]);
 
   const setTheme = async (id) => {
+    if(WINTER_EVENT){setError('Во время зимнего ивента оформление едино для всех');return false;}
     meRevision.current++;reads.current.invalidate('/me');
     if (id !== 'dark' && id !== 'light') return false;
     try {

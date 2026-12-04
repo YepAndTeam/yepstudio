@@ -1,0 +1,2 @@
+# API integration tests (not required by the deployed application).
+httpx==0.28.1

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import {WINTER_EVENT} from './winterEvent.js';
 const defaults={themeMode:"global",baseTheme:"dark",musicEnabled:true,yaabikSounds:true,snakeController:true,tetrisController:true,gameScale:100,gameMaxWidth:0,tetrisGap:8,tetrisOrder:"left,rotate,right,down"};
 export const TETRIS_KEYS={left:{label:'◀',title:'Влево'},rotate:{label:'⟳',title:'Поворот'},right:{label:'▶',title:'Вправо'},down:{label:'▼',title:'Ускорение'}};
 function valid(key,value){
@@ -13,6 +14,6 @@ try{const saved=JSON.parse(localStorage.getItem('yab_preferences')||'{}');for(co
 const listeners=new Set();
 export const getPreferences=()=>settings;
 export function subscribePreferences(listener){listeners.add(listener);return()=>listeners.delete(listener);}
-export function setPreference(key,value){if(!(key in defaults)||!valid(key,value)||settings[key]===value)return;settings={...settings,[key]:value};try{localStorage.setItem('yab_preferences',JSON.stringify(settings));}catch{}for(const listener of listeners)listener();}
+export function setPreference(key,value){if(WINTER_EVENT&&(key==='baseTheme'||key==='themeMode'))return;if(!(key in defaults)||!valid(key,value)||settings[key]===value)return;settings={...settings,[key]:value};try{localStorage.setItem('yab_preferences',JSON.stringify(settings));}catch{}for(const listener of listeners)listener();}
 export function usePreferences(){return useSyncExternalStore(subscribePreferences,getPreferences);}
 window.addEventListener('storage',event=>{if(event.key!=='yab_preferences')return;try{const saved=JSON.parse(event.newValue||'{}');settings=Object.fromEntries(Object.entries(defaults).map(([key,value])=>[key,valid(key,saved[key])?saved[key]:value]));for(const listener of listeners)listener();}catch{}});

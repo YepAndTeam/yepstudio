@@ -2,8 +2,6 @@ import asyncio
 import base64
 import hashlib
 import logging
-import os
-import re
 import time
 from typing import Literal
 from uuid import uuid4
@@ -13,6 +11,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import Column, ForeignKey, String, select
 
 from database import Base, User
+from cloudinary_config import credentials
 
 logger = logging.getLogger(__name__)
 MediaKind = Literal["avatar", "banner"]
@@ -26,13 +25,6 @@ class ProfileImage(Base):
     kind = Column(String(10), primary_key=True)
     public_id = Column(String(140), nullable=False)
     url = Column(String(400), nullable=False)
-
-
-def credentials():
-    cloud = os.getenv("CLOUDINARY_CLOUD_NAME", "").strip()
-    key = os.getenv("CLOUDINARY_API_KEY", "").strip()
-    secret = os.getenv("CLOUDINARY_API_SECRET", "").strip()
-    return (cloud, key, secret) if re.fullmatch(r"[a-zA-Z0-9_-]+", cloud) and key and secret else None
 
 
 async def cloud_request(config, action, fields, file=None):

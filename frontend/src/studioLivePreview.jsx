@@ -3,6 +3,7 @@ import {StoreProvider} from './store';
 import App from './App';
 import {installStudioPreview} from './studioPreviewData';
 import './styles.css';
+import {WINTER_PREVIEW} from './winterEvent';
 if(!import.meta.env.DEV||location.port!=='5190')throw Error('Изолированный стенд студии запускается на порту 5190');
 const serverFetch=window.fetch.bind(window);
 installStudioPreview('registration','dark');
@@ -11,6 +12,8 @@ const previewImages={};
 const fishingBaitCasts=new Set();
 window.fetch=(input,options={})=>{
  const url=new URL(typeof input==='string'?input:input.url,location.href);
+ if(WINTER_PREVIEW&&url.origin==='http://127.0.0.1:8094'&&url.pathname.startsWith('/api/winter'))return serverFetch(input,options);
+ if(WINTER_PREVIEW)return demoFetch(input,options);
  if(url.pathname==='/api/bekovich/fishing-bait'){
   if(options.method==='POST'){
    const id=JSON.parse(options.body).request_id;

@@ -21,6 +21,7 @@ from sqlalchemy import delete, func, select, update, and_, or_
 import gacha_models  # registers batch openings before create_all
 import bekovich_models  # registers merchant tables before create_all
 import party_models  # social game rooms, registered before create_all
+import winter_models  # registers seasonal storage
 import garden_models  # registers greenhouse before create_all
 import yaabik_models  # private companion state, registered before create_all
 from profile_media import make_profile_media_router
@@ -149,6 +150,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(lifespan=lifespan)
+from runtime_config import router as runtime_config_router
+app.include_router(runtime_config_router)
 from performance import PerformanceMiddleware,performance_snapshot
 from server_cache import cached_read,public_cache
 app.add_middleware(PerformanceMiddleware)
@@ -211,6 +214,8 @@ from disc_service import launch_gift_state
 from theme_gift_service import theme_gifts,update_theme_gift
 from garden_api import make_garden_router
 app.include_router(make_garden_router(get_user,get_db))
+from winter_api import make_winter_router
+app.include_router(make_winter_router(get_user,get_db,get_admin=get_admin))
 from yaabik_api import make_yaabik_router
 app.include_router(make_yaabik_router(get_user,get_db))
 from disc_api import make_disc_router
@@ -259,6 +264,8 @@ class ThemeIn(BaseModel):
 
 @app.post("/api/me/theme")
 def set_theme(body: ThemeIn, user: User = Depends(get_user), db=Depends(get_db)):
+    from runtime_config import require_theme_change
+    require_theme_change()
     if body.theme not in THEMES:
         raise HTTPException(422, "Неизвестная тема")
     if body.theme not in {"light", "dark"}:
